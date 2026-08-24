@@ -11,18 +11,18 @@ async function main() {
         { role: 'user', content: 'AIエージェントとは何ですか？' }
     ];
 
-    const openaiModel = process.env.OPENAI_MODEL_ID ?? 'gpt-5-mini';
-    const anthropicModel = process.env.ANTHROPIC_MODEL_ID ?? 'claude-haiku-4-5-20251001'
-    const googleModel = process.env.GOOGLE_MODEL_ID ?? 'gemini-2.5-flash';
+//     const openaiModel = process.env.OPENAI_MODEL_ID ?? 'gpt-5-mini';
+    const anthropicModel = process.env.ANTHROPIC_MODEL_ID ?? 'claude-haiku-4-5-20251001';
+//     const googleModel = process.env.GOOGLE_MODEL_ID ?? 'gemini-2.5-flash-lite';
 
-    console.log('--- OpenAI ---');
-    try {
-        const openai = createOpenAI();
-        const res1 = await generateText({ model: openai(openaiModel), messages });
-        console.log('Result:', res1.text);
-    } catch (error) {
-        console.error('[OpenAI] error:', error);
-    }
+    // console.log('--- OpenAI ---');
+    // try {
+    //     const openai = createOpenAI();
+    //     const res1 = await generateText({ model: openai(openaiModel), messages });
+    //     console.log('Result:', res1.text);
+    // } catch (error) {
+    //     console.error('[OpenAI] error:', error);
+    // }
 
     console.log('\n--- Anthropic ---');
     try {
@@ -33,14 +33,14 @@ async function main() {
         console.error('[Anthropic] error:', error);
     }
 
-    console.log('\n--- Google ---');
-    try {
-        const google = createGoogle();
-        const res3 = await generateText({ model: google(googleModel), messages });
-        console.log('Result:', res3.text);
-    } catch (error) {
-        console.error('[Google] error:', error);
-    }
+    // console.log('\n--- Google ---');
+    // try {
+    //     const google = createGoogle();
+    //     const res3 = await generateText({ model: google(googleModel), messages });
+    //     console.log('Result:', res3.text);
+    // } catch (error) {
+    //     console.error('[Google] error:', error);
+    // }
 }
 
 main().catch(console.error);
