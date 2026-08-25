@@ -85,3 +85,17 @@ export interface StreamChunk {
   toolCalls?: ToolCall[];
   error?: unknown;
 }
+
+// 第5章で定義：ツール実行時に人間の承認が必要かどうかを示す型
+export interface Tool {
+  name: string;
+  description: string;
+  parameters: object;
+  execute: (args: unknown) => Promise<string>;
+  needsApproval: boolean; // 承認が必要か
+  parameters: Record<string, unknown>; // ツールのパラメータ定義（JSONスキーマ）
+  execute: (args: Record<string, unknown>) => Promise<string>; // ツール実行関数
+  // 将来の拡張例　：
+  // timeoout?: number; // ツール実行のタイムアウト時間（ミリ秒）
+  // retryable?: boolean; // ツール実行が失敗した場合に自動的に再試行するかどうか
+}
