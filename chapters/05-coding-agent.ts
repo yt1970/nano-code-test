@@ -30,3 +30,5 @@ if (import.meta.main) {
   );
   console.log(result.text);
 }
+
+/ bun run 
