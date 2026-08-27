@@ -10,10 +10,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     nano  \
     bubblewrap \
+    sudo \
  && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# 非rootユーザーを作成
-RUN useradd -ms /bin/bash vscode
+# 非rootユーザーを作成し、sudoをパスワードなしで許可
+RUN useradd -ms /bin/bash vscode \
+ && echo "vscode ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/vscode \
+ && chmod 0440 /etc/sudoers.d/vscode
 USER vscode
 WORKDIR /nano-code
 
