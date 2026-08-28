@@ -1,0 +1,4 @@
+gh workflow run nano-code.yml -f task="calculator.ts にテストを追加して。"
+gh issue create \
+--title "calculator.ts にテストを追加" \
+--body "calculator.ts の関数にユニットテストを追加してください。"
